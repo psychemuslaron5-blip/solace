@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Solace — A Warm Space for the Heavy Heart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">Solace</div>
+      <div class="nav-center">
+        <button class="nav-btn active" data-view="journal">Journal</button>
+        <button class="nav-btn" data-view="wall">Wall</button>
+        <button class="nav-btn" data-view="breathing">Breath</button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <!-- Journal View -->
+      <section data-view="journal">
+        <div class="card">
+          <header><h2>How do you feel?</h2></header>
+          <section>
+            <div class="mood-grid">
+              <div class="mood-chip" data-mood="heavy">🌑</div>
+              <div class="mood-chip" data-mood="cloudy">☁️</div>
+              <div class="mood-chip" data-mood="soft">🌸</div>
+              <div class="mood-chip" data-mood="quiet">✨</div>
+              <div class="mood-chip" data-mood="grounded">🌿</div>
+            </div>
+            <textarea id="ventInput" placeholder="Let it out..."></textarea>
+            <div class="tag-pill-container" id="tag-pill-container"></div>
+            <button id="sendVent" disabled>Send Vent</button>
+          </section>
+        </div>
+        <div id="journal-empty" class="empty-state">
+          <h3>Your space is quiet</h3>
+          <p>Write your first entry to begin.</p>
+        </div>
+        <div id="journal-list"></div>
+      </section>
+
+      <!-- Wall View -->
+      <section data-view="wall" class="hide">
+        <div class="wall-header">
+          <h3>Shared Light</h3>
+          <span class="wall-count" id="wall-count">...</span>
+        </div>
+        <div id="wall-content"></div>
+      </section>
+
+      <!-- Breathing View -->
+      <section data-view="breathing" class="hide">
+        <div class="card breath-stage">
+          <div class="breath-display" id="breath-display">
+            <div class="breath-ring" id="breath-ring"></div>
+          </div>
+          <div class="breath-countdown" id="breath-countdown">4</div>
+          <div class="breath-label" id="breath-label">Prepare to breathe</div>
+        </div>
+      </section>
+
+      <!-- Resources/About View -->
+      <section data-view="resources" class="hide">
+        <h3>Resources</h3>
+        <div class="resources-grid" id="resources-grid"></div>
+      </section>
+
+      <section data-view="about" class="hide">
+        <div class="about-content">
+          <h3>About Solace</h3>
+          <p>I built this space because I know what it's like to feel like you're carrying the world alone.</p>
+          <div class="creator-letter">
+            <p>You are heard. You belong here. This isn't a cure, but it is a place to rest.</p>
+            <div class="letter-signature">— Psyche Muslaron</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <button class="btn ghost" data-view="resources">Resources</button>
+      <button class="btn ghost" data-view="about">About</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
